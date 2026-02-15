@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration</title>
+</head>
+<body>
+    <h2>User Registration</h2>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p><strong>{{ message }}</strong></p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <form method="POST" action="/register" enctype="multipart/form-data">
+        Username: <input type="text" name="username" required><br>
+        Password: <input type="password" name="password" required><br>
+        First Name: <input type="text" name="firstname" required><br>
+        Last Name: <input type="text" name="lastname" required><br>
+        Email: <input type="text" name="email" required><br>
+        Address: <textarea name="address" required></textarea><br>
+        Upload File (Limerick.txt): <input type="file" name="file"><br>
+        <input type="submit" value="Register">
+    </form>
+    <p>Already have an account? <a href="/login">Login here</a></p>
+</body>
+</html>

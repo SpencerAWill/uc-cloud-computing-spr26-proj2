@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Profile</title>
+</head>
+<body>
+    <h2>User Profile</h2>
+    <p><strong>Registration/Login Successful!</strong></p>
+    <h3>User Information:</h3>
+    <p><strong>Username:</strong> {{ user['username'] }}</p>
+    <p><strong>First Name:</strong> {{ user['firstname'] }}</p>
+    <p><strong>Last Name:</strong> {{ user['lastname'] }}</p>
+    <p><strong>Email:</strong> {{ user['email'] }}</p>
+    <p><strong>Address:</strong> {{ user['address'] }}</p>
+    {% if user['filename'] %}
+        <p><strong>Uploaded File:</strong> {{ user['filename'] }}</p>
+        <p><strong>Word Count:</strong> {{ user['wordcount'] }}</p>
+        <p><a href="/download/{{ user['username'] }}"><button type="button">Download File</button></a></p>
+    {% else %}
+        <p><strong>Uploaded File:</strong> No file uploaded</p>
+    {% endif %}
+    <br>
+    <p><a href="/login">Login Again</a> | <a href="/">Register New User</a></p>
+</body>
+</html>
